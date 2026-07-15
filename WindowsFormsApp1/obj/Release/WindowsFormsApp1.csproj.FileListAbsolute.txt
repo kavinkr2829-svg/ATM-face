@@ -1,0 +1,10 @@
+/Users/kavikani/Downloads/mail/WindowsFormsApp1/bin/Release/WindowsFormsApp1.exe.config
+/Users/kavikani/Downloads/mail/WindowsFormsApp1/bin/Release/WindowsFormsApp1.exe
+/Users/kavikani/Downloads/mail/WindowsFormsApp1/bin/Release/WindowsFormsApp1.pdb
+/Users/kavikani/Downloads/mail/WindowsFormsApp1/obj/Release/WindowsFormsApp1.csproj.AssemblyReference.cache
+/Users/kavikani/Downloads/mail/WindowsFormsApp1/obj/Release/WindowsFormsApp1.Form1.resources
+/Users/kavikani/Downloads/mail/WindowsFormsApp1/obj/Release/WindowsFormsApp1.Properties.Resources.resources
+/Users/kavikani/Downloads/mail/WindowsFormsApp1/obj/Release/WindowsFormsApp1.csproj.GenerateResource.cache
+/Users/kavikani/Downloads/mail/WindowsFormsApp1/obj/Release/WindowsFormsApp1.csproj.CoreCompileInputs.cache
+/Users/kavikani/Downloads/mail/WindowsFormsApp1/obj/Release/WindowsFormsApp1.exe
+/Users/kavikani/Downloads/mail/WindowsFormsApp1/obj/Release/WindowsFormsApp1.pdb
