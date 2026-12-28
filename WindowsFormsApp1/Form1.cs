@@ -66,7 +66,6 @@ namespace WindowsFormsApp1
             //// The following email and password used is that of my own gmail email
             //// that I use for my own personal email.
 
-            //            eClient.Credentials = new System.Net.NetworkCredential("kboy05621@gmail.com", "Jawahar@01");
             //            eClient.Send(eMsg);
             //        }
             //        catch (SmtpException ex)
