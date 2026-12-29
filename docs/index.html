@@ -6,6 +6,19 @@ table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #ddd;tex
 <body><h1>ATM-face</h1>
 
 <p>This repository holds a Windows Forms (C#) desktop program. Its current code is a form that sends an email through Gmail's SMTP server.</p>
-<p class="note">It runs only on Windows, so this page describes it and does not run it. Never enter an email password on a demo page.</p>
-<p>To run it: download the code, open <code>mail.sln</code> in Visual Studio and press Start.</p>
+<p class="note">Web version of the screen. It never asks for a password: the message is sent from your own email app.</p>
+<h2>Compose email</h2>
+<form id="f" style="display:grid;gap:8px">
+<label>To<br><input id="to" type="email" required style="width:95%"></label>
+<label>Subject<br><input id="sub" style="width:95%"></label>
+<label>Message<br><textarea id="body" rows="6" style="width:95%;font:inherit;padding:6px 10px"></textarea></label>
+<div><button>Send with my email app</button> <button type="reset">Clear</button></div>
+</form>
+<p id="out" role="status"></p>
+<script>
+const $=i=>document.getElementById(i);
+$('f').onsubmit=e=>{e.preventDefault();$('out').textContent='Opening your email app. Press Send there to send the message.';
+location.href='mailto:'+encodeURIComponent($('to').value).replace('%40','@')+'?subject='+encodeURIComponent($('sub').value)+'&body='+encodeURIComponent($('body').value)};
+</script>
+<p>To run the original Windows program: download the code, open <code>mail.sln</code> in Visual Studio and press Start.</p>
 <p><a href="https://github.com/kavinkr2829-svg/ATM-face">Source code on GitHub</a></p></body></html>
