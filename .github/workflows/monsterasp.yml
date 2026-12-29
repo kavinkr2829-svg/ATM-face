@@ -1,0 +1,36 @@
+name: Deploy to MonsterASP.NET
+on:
+  push:
+    branches: [main]
+    paths: ['webapp/**', '.github/workflows/monsterasp.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  deploy:
+    runs-on: windows-latest
+    env:
+      SITE: ${{ secrets.WEBSITE_NAME }}
+      SERVER: ${{ secrets.SERVER_COMPUTER_NAME }}
+      LOGIN: ${{ secrets.SERVER_USERNAME }}
+      DEPLOY_PASSWORD: ${{ secrets.SERVER_PASSWORD }}
+      SMTP_USER: ${{ secrets.SMTP_USER }}
+      SMTP_APP_PASSWORD: ${{ secrets.SMTP_APP_PASSWORD }}
+      SEND_CODE: ${{ secrets.SEND_CODE }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet publish webapp/MailApp.csproj -c Release -r win-x86 --self-contained false -o publish
+      - name: Upload to MonsterASP.NET
+        shell: pwsh
+        run: |
+          if (-not $env:DEPLOY_PASSWORD) { Write-Host '::warning::Build passed. Add the MonsterASP secrets to deploy.'; exit 0 }
+          @{ SMTP_USER = $env:SMTP_USER; SMTP_APP_PASSWORD = $env:SMTP_APP_PASSWORD; SEND_CODE = $env:SEND_CODE } |
+            ConvertTo-Json | Set-Content publish/appsettings.Production.json
+          $url = $env:SERVER -replace '^https://','' -replace '/.*$',''
+          if ($url -notmatch ':\d+$') { $url = "${url}:8172" }
+          $msdeploy = "$env:ProgramFiles\IIS\Microsoft Web Deploy V3\msdeploy.exe"
+          & $msdeploy -verb:sync "-source:contentPath=$((Resolve-Path publish).Path)" "-dest:contentPath=$($env:SITE),computerName=https://$url/msdeploy.axd?site=$($env:SITE),userName=$($env:LOGIN),password=$($env:DEPLOY_PASSWORD),authType=Basic" -allowUntrusted -enableRule:AppOffline
+          exit $LASTEXITCODE
