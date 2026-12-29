@@ -4,21 +4,17 @@ button,input,select{font:inherit;padding:6px 10px;margin:3px}button{cursor:point
 table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #ddd;text-align:left;padding:6px}
 .note{background:#fff3cd;padding:8px 12px;border-radius:6px}.row{display:flex;flex-wrap:wrap;gap:12px}.row>div{flex:1;min-width:280px}</style></head>
 <body><h1>ATM-face</h1>
-
-<p>This repository holds a Windows Forms (C#) desktop program. Its current code is a form that sends an email through Gmail's SMTP server.</p>
-<p class="note">Web version of the screen. It never asks for a password: the message is sent from your own email app.</p>
-<h2>Compose email</h2>
-<form id="f" style="display:grid;gap:8px">
-<label>To<br><input id="to" type="email" required style="width:95%"></label>
-<label>Subject<br><input id="sub" style="width:95%"></label>
-<label>Message<br><textarea id="body" rows="6" style="width:95%;font:inherit;padding:6px 10px"></textarea></label>
-<div><button>Send with my email app</button> <button type="reset">Clear</button></div>
+<style>form label{display:block;margin:10px 0 2px}form input,form textarea{width:100%;box-sizing:border-box;margin:0;font:inherit;padding:8px}form button{margin:12px 0 0}</style>
+<p>Web version of the program's email form.</p>
+<p class="note">Send opens your own email app with the message filled in; press send there. This page never asks for a password.</p>
+<form id="mail">
+<label for="to">To</label><input id="to" type="email" required>
+<label for="sub">Subject</label><input id="sub">
+<label for="body">Message</label><textarea id="body" rows="7"></textarea>
+<button>Send</button>
 </form>
-<p id="out" role="status"></p>
 <script>
 const $=i=>document.getElementById(i);
-$('f').onsubmit=e=>{e.preventDefault();$('out').textContent='Opening your email app. Press Send there to send the message.';
-location.href='mailto:'+encodeURIComponent($('to').value).replace('%40','@')+'?subject='+encodeURIComponent($('sub').value)+'&body='+encodeURIComponent($('body').value)};
+$('mail').onsubmit=e=>{e.preventDefault();location.href='mailto:'+encodeURIComponent($('to').value).replace('%40','@')+'?subject='+encodeURIComponent($('sub').value)+'&body='+encodeURIComponent($('body').value)};
 </script>
-<p>To run the original Windows program: download the code, open <code>mail.sln</code> in Visual Studio and press Start.</p>
 <p><a href="https://github.com/kavinkr2829-svg/ATM-face">Source code on GitHub</a></p></body></html>
